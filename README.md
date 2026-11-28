@@ -16,12 +16,14 @@ which hardware it runs on.
   on the page or with the panel's fan button; for the mode that is running, whichever you changed last wins.
 - **Built-in protection:** if the miner gets too warm, the fan goes to High by itself. If Boosted or Overdrive reaches a firm
   limit on temperature, current or power, it drops to a lower mode and keeps mining; the lower mode stays until you choose the
-  mode again on the page or the unit loses power. Mining stops with the fan on High when Normal reaches one of those limits, on a
-  problem with the supply, or after 5 power dips in a row.
+  mode again on the page or the unit loses power. Mining stops with the fan on High when Normal reaches one of those limits, when
+  a temperature goes well past its limit in any mode, when a limit is reached again within 30 seconds of a drop after you chose a
+  higher mode, on a problem with the supply, or after 5 power dips in a row.
 - **A page on the unit,** opened from any browser on your network: a dashboard with a 24-hour chart, the case's air quality,
   temperature and humidity, the local weather and outdoor air for a place you set, your pool's results, settings and a live log.
 - **Your pools:** a primary pool and a fallback the unit switches to by itself if the primary stops working. The pool must
-  support version rolling (BIP 310); the page says so if it doesn't.
+  support version rolling (BIP 310) with at least 6 bits, as pools do; the page says so if it doesn't. Set each pool's coin,
+  Bitcoin or Bitcoin Cash, so the page shows its payouts in that coin.
 - **Updates over your network,** checked daily and installed only when you choose.
 - **Works with [Hashboard](https://hashboardapp.com),** to monitor, control and automate your Bitair alongside your other miners
   for free.
@@ -46,12 +48,13 @@ You only need the cable and the open unit for the first install. Updates after t
    and choose your home Wi-Fi: a 2.4 GHz network, preferably secured with a WPA2 or WPA3 password. If the setup page doesn't open
    by itself, go to http://192.168.77.7.
 5. The setup page then shows the unit's address on your home network. Reconnect to your home Wi-Fi, open that address, and enter
-   your pool in Settings. Mining starts by itself.
-6. Unplug the USB cable and close the unit. If the page then shows a stop for the regulator, power the unit off and on: unplug all
-   cabling; wait 10 seconds; plug the Heatbit power adapter back in and power it on.
+   your pool in Settings. Mining starts by itself once the panel's Power is on.
+6. Unplug the USB cable and close the unit. If the page then shows a stop for the regulator or the fan chip, power the unit off and
+   on: unplug all cabling; wait 10 seconds; plug the Heatbit power adapter back in and power it on.
 
 **While the unit is open,** it stays powered:
-- Keep fingers, tools and anything metal off the board, and don't touch the heatsink, which can be hot.
+- Keep fingers, tools and anything metal off the board, except a fingertip on the BOOT0 button when a step asks for it, and
+  don't touch the heatsink, which can be hot.
 - Keep the fan and its air path clear. The fan that cleans the air also cools the miner.
 - While the installer is connected, the unit's own firmware isn't running, so nothing is watching its temperature. Don't leave it
   connected longer than you need. With its tab open, the installer restarts the unit after 2 minutes without a step; if the tab
@@ -66,13 +69,14 @@ You only need the cable and the open unit for the first install. Updates after t
 - **After a stop or restart,** mining starts again as soon as it's safe, usually within a minute. After a crash or a power dip, a
   restart while a mode is dropped for heat, or when a pool rejects work or accepts none, it waits at least 3 minutes first.
 - **After a safety stop,** the fan stays on High and mining stays off until you turn the panel's Power off and on again, or
-  power the unit off and on. A stop for the regulator clears only by powering the unit off and on: unplug all cabling; wait 10
-  seconds; plug the Heatbit power adapter back in and power it on. After the panel's Power off and on, mining starts no sooner
-  than 3 minutes after the stop; after powering the unit off and on, it starts once the start's own checks pass.
+  power the unit off and on. A few stops for the regulator or the fan chip clear only by powering the unit off and on, and the
+  page says so when one does: unplug all cabling; wait 10 seconds; plug the Heatbit power adapter back in and power it on. After
+  the panel's Power off and on, mining starts no sooner than 3 minutes after the stop; after powering the unit off and on, it
+  starts once the start's own checks pass.
 - **Mining needs a pool.** If your internet or your pools go down, mining stops within a few minutes and starts again by itself
   once a pool is back.
 - **The red restart button** at the top right of the page restarts the unit. A new name for the unit takes effect after a restart.
-- **Settings are saved within about a minute.** A power cut right after a change can lose it.
+- **Settings are saved within about a minute, or later if they change very often.** A power cut right after a change can lose it.
 - **The Heatbit app shows nothing from this unit while ChippyOS runs,** and doesn't automatically mine to Heatbit's pool: it mines
   only to the pools you configure. Returning to Heatbit's firmware brings the app back. You can monitor the miner in [Hashboard](https://hashboardapp.com)
   for free when running ChippyOS.
@@ -83,7 +87,8 @@ You only need the cable and the open unit for the first install. Updates after t
   turn that off in About, on the unit's settings page.
 - **Nothing installs until you choose it,** in About. Mining pauses during the install and resumes after the restart.
 - **A new version is on trial.** It's kept once it has run 10 minutes with its Wi-Fi and web server working. If it doesn't get
-  there, the unit goes back to the version before by itself.
+  there, the unit goes back to the version before by itself. If the page asks you to power the unit off and on, it waits for that
+  first.
 - **Go back to the previous version** from About, if a new version doesn't suit you.
 - Your unit and the installer accept only ChippyOS releases signed by us.
 
@@ -92,6 +97,10 @@ You only need the cable and the open unit for the first install. Updates after t
 - **Return to stock,** in Settings under Danger zone, or in the installer at chippyos.com. It erases ChippyOS's settings on the
   unit. The Heatbit firmware your unit came with is never changed, so you can always go back. Heatbit's own settings, such as its
   Wi-Fi, are never changed either.
+- **If the installer says the unit did not answer over USB,** the unit may be running the Heatbit firmware it came with, as after
+  a Return to stock once ChippyOS has updated: that firmware does not let the installer in. Unplug all cabling; wait 10 seconds;
+  plug the Heatbit power adapter back in and power it on, holding the miner board's BOOT0 button as you plug it in and for two
+  seconds after. Then connect the USB-C and click Connect right away.
 - **Restore a backup** in the installer, to put the unit back exactly as it was when you saved the backup. If your unit had a
   newer Heatbit version than the one it came with, a backup is one way to get that exact version back after ChippyOS has updated.
   The Heatbit app will also automatically update from older versions after restoration.
@@ -121,6 +130,7 @@ address you opened the unit's page at.
   keep trying.
 - The page and password travel unencrypted on your network. A password keeps other people on your network out, not someone who can
   watch its traffic.
+- With password protection on, a device on your network that is written to attack the unit can at most make it restart.
 - **Forgot the password?** Start with the panel's Power on, then press Power 10 times, about 1 second apart, within a minute (off
   and back on, five times), so it ends back on. Only password protection turns off.
 - **Give your Wi-Fi a WPA2 or WPA3 password.** On an open network, someone nearby could put up a network with the same name, and
