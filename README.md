@@ -43,7 +43,8 @@ You only need the cable and the open unit for the first install. Updates after t
 1. Keep the Heatbit power adapter plugged into the Bitair's outside power port, marked "15V Type C", with the unit on. **Use that
    port for the Heatbit power adapter only:** never plug a computer, another charger or any other cable into it.
 2. Open the unit and connect the miner board's own USB-C port to your computer with the data cable.
-3. Go to [chippyos.com](https://chippyos.com) and follow the steps there: connect, save a backup (recommended), then install.
+3. Go to [chippyos.com](https://chippyos.com) and follow the steps there: connect, save a backup (recommended), then install. On a
+   unit locked by Heatbit, there is a step for your key before the install (see below).
 4. After the install, the unit opens its own Wi-Fi network, named **ChippyAir-** and six letters and digits. Join it from your phone
    and choose your home Wi-Fi: a 2.4 GHz network, preferably secured with a WPA2 or WPA3 password. If the setup page doesn't open
    by itself, go to http://192.168.77.7.
@@ -59,6 +60,25 @@ You only need the cable and the open unit for the first install. Updates after t
 - While the installer is connected, the unit's own firmware isn't running, so nothing is watching its temperature. Don't leave it
   connected longer than you need. With its tab open, the installer restarts the unit after 2 minutes without a step; if the tab
   was closed or the computer slept, unplug all cabling; wait 10 seconds; plug the Heatbit power adapter back in and power it on.
+
+## Bitairs locked by Heatbit
+
+Some Bitairs are locked by Heatbit: they start only firmware Heatbit has signed. The installer says so when it connects to one,
+and from v1.0.3 ChippyOS can still go on it:
+- The installer makes a key of your own, in your browser, and never sends it anywhere. Or choose a key file you already have.
+- It then writes your key's fingerprint to the unit. **This is permanent:** the unit then starts firmware signed by your key as
+  well as Heatbit's, and no other key can ever be added.
+- **Keep your key file safe and private, with a copy somewhere else.** Anyone who has it can sign firmware for your unit. A lost
+  key cannot be recovered, and without it, nothing but Heatbit's firmware can be installed on the unit again. If you sell the
+  unit, give the buyer your key file.
+- Use one key per unit: anyone who has a key file can sign firmware for every unit that holds its fingerprint.
+- ChippyOS keeps a copy of your key on the unit to sign its updates. Download it with Download your key, in Settings: someone
+  must be at the unit to turn its Power off and back on at the panel first. Return to stock erases this copy, so download it
+  before you return. Anyone who has the unit in hand can turn its password off at the panel and download it too.
+- Heatbit's original firmware is never changed, and Return to stock still starts it.
+- A backup of a locked unit can be restored only to that unit.
+- To install other firmware on a locked unit yourself, sign it with your key under Sign other firmware for a locked Bitair, at
+  chippyos.com.
 
 ## Using ChippyOS
 
@@ -130,6 +150,9 @@ address you opened the unit's page at.
   keep trying.
 - The page and password travel unencrypted on your network. A password keeps other people on your network out, not someone who can
   watch its traffic.
+- **Your key file** (on a unit locked by Heatbit) travels unencrypted too when you download it from the unit's page, and only
+  over your home network, never the unit's own. Without password protection, any device on your network can take that download
+  in the 5 minutes after Power is turned off and on at the panel: turn protection on first.
 - With password protection on, a device on your network that is written to attack the unit can at most make it restart.
 - **Forgot the password?** Start with the panel's Power on, then press Power 10 times, about 1 second apart, within a minute (off
   and back on, five times), so it ends back on. Only password protection turns off.
@@ -145,7 +168,8 @@ address you opened the unit's page at.
   own settings, your Wi-Fi password among them, are kept as Heatbit's firmware stores them, which may be readable.
 - **Before you sell or give away a unit,** use Forget settings (Settings, Danger zone), or return it to Heatbit's firmware: either
   clears ChippyOS's settings. Heatbit's own Wi-Fi and account settings stay on the unit, as Heatbit's firmware keeps them; to
-  take the unit off your Heatbit account, use Disconnect this device on the Bitair's settings page in the Heatbit app.
+  take the unit off your Heatbit account, use Disconnect this device on the Bitair's settings page in the Heatbit app. On a unit
+  locked by Heatbit, give the new owner your key file too.
 
 ## Help
 
